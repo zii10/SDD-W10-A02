@@ -22,6 +22,28 @@ def test_claim(sample_db, item_id, claimer, expected_ok):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
+@pytest.mark.parametrize(
+    "category, location, expected_ok",
+    [
+        ("雨傘", "圖書館", True),
+        ("飛機", "圖書館", False),
+        ("雨傘", None, False),
+        ("雨傘", "月球", False),
+    ],
+)
+def test_report_found_cases(db, category, location, expected_ok):
+    result = service.report_found(db, category, location)
+    assert result["ok"] is expected_ok
 
+
+def test_claim_none_id_fails(sample_db):
+    result = service.claim(sample_db, None, "王小明")
+    assert result["ok"] is False
+
+
+def test_search_umbrella_returns_two(sample_db):
+    result = service.search(sample_db, "雨傘", None)
+    assert result["ok"] is True
+    assert len(result["data"]["items"]) == 2
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
