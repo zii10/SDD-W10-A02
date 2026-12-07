@@ -33,3 +33,13 @@ def test_parse_reply_round1(reply, user_text, field, expected):
     assert ai_parser.parse_reply(reply, user_text)[field] == expected
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+@pytest.mark.parametrize("reply, user_text, field, expected", [
+    ("", "", "action", "未知"),
+    ("   ", "有人撿到雨傘嗎", "action", "未知"),
+    ("登記", "我在餐廳撿到水壺", "action", "登記"),
+    ("查詢|水壺|操場", "", "category", "水壺"),
+    ("認領|未知|未知", "我要認領abc號", "item_id", None),
+    ("查詢|雨傘或耳機|圖書館", "我在圖書館找東西", "category", "雨傘"),
+])
+def test_parse_reply_round2(reply, user_text, field, expected):
+    assert ai_parser.parse_reply(reply, user_text)[field] == expected
