@@ -73,9 +73,9 @@ def test_w12_count_waiting(sample_db):
 
 # ---------------- W12 第⼆輪 ----------------
 @pytest.mark.parametrize("claim_ids, expected", [
-([], 3),
-([1], ___),
-([1, 2], ___),
+    ([], 3),
+    ([1], ___),
+    ([1, 2], ___),
 ])
 def test_w12_count_waiting_after_claims(sample_db, claim_ids, expected):
     for item_id in claim_ids:
