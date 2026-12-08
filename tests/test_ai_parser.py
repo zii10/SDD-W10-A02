@@ -44,6 +44,7 @@ def test_parse_reply_round1(reply, user_text, field, expected):
 def test_parse_reply_round2(reply, user_text, field, expected):
     assert ai_parser.parse_reply(reply, user_text)[field] == expected
 
+# ---------------- W12 第⼀輪 ----------------
 @pytest.mark.parametrize("text, expected", [
     ("我要認領３號", "我要認領3號"),
     ("認領１２號", "認領12號"),
