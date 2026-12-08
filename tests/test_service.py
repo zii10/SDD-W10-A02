@@ -47,3 +47,19 @@ def test_search_umbrella_returns_two(sample_db):
     assert len(result["data"]["items"]) == 2
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+# 第二輪：同一人認領第 3 件應失敗（抓 P-S1）
+def test_claim_limit_at_most_two_per_person(db):
+    id1 = service.report_found(db, "雨傘", "圖書館")["data"]["id"]
+    id2 = service.report_found(db, "水壺", "餐廳")["data"]["id"]
+    id3 = service.report_found(db, "耳機", "教室")["data"]["id"]
+
+    assert service.claim(db, id1, "王小明")["ok"] is True
+    assert service.claim(db, id2, "王小明")["ok"] is True
+    assert service.claim(db, id3, "王小明")["ok"] is False
+
+
+# 第二輪：描述超過 50 字應失敗（抓 P-S2）
+def test_report_description_over_50_chars_fails(db):
+    desc_51 = "藍" * 51
+    result = service.report_found(db, "雨傘", "圖書館", desc_51)
+    assert result["ok"] is False
