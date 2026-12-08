@@ -68,4 +68,4 @@ def test_report_description_over_50_chars_fails(db):
 
 # ---------------- W12 第⼀輪 ----------------
 def test_w12_count_waiting(sample_db):
-assert service.count_waiting(sample_db) == 3
+    assert service.count_waiting(sample_db) == 3
