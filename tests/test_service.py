@@ -63,3 +63,9 @@ def test_report_description_over_50_chars_fails(db):
     desc_51 = "藍" * 51
     result = service.report_found(db, "雨傘", "圖書館", desc_51)
     assert result["ok"] is False
+
+
+
+# ---------------- W12 第⼀輪 ----------------
+def test_w12_count_waiting(sample_db):
+assert service.count_waiting(sample_db) == 3
