@@ -69,3 +69,15 @@ def test_report_description_over_50_chars_fails(db):
 # ---------------- W12 第⼀輪 ----------------
 def test_w12_count_waiting(sample_db):
     assert service.count_waiting(sample_db) == 3
+
+
+# ---------------- W12 第⼆輪 ----------------
+@pytest.mark.parametrize("claim_ids, expected", [
+([], 3),
+([1], ___),
+([1, 2], ___),
+])
+def test_w12_count_waiting_after_claims(sample_db, claim_ids, expected):
+    for item_id in claim_ids:
+        service.claim(sample_db, item_id, "⼩明")
+    assert service.count_waiting(sample_db) == expected
