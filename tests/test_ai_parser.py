@@ -52,3 +52,12 @@ def test_parse_reply_round2(reply, user_text, field, expected):
 ])
 def test_w12_to_halfwidth_digits(text, expected):
     assert ai_parser.to_halfwidth_digits(text) == expected
+
+# ---------------- W12 第⼆輪 ----------------
+@pytest.mark.parametrize("text, expected", [
+    ("0", "0"),
+    ("2026年", "2026年"),
+    ("abc", "abc"),
+])
+def test_w12_to_halfwidth_more(text, expected):
+    assert ai_parser.to_halfwidth_digits(text) == expected
